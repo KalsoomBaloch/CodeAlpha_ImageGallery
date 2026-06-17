@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <h1>Gallery</h1>
+            </div>
+        <div class="header-right">
+      <button class="back-btn" id="back-btn" onclick="goBackToCollections()">‹ Back</button>
+      <div class="settings-wrapper">
+        <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+        <div class="settings-dropdown" id="settings-dropdown">
+          <div class="settings-item" onclick="toggleTheme()">
+            <span>🌙 Theme</span>
+            <span id="theme-label">Dark</span>
+          </div>
+          <div class="settings-item" onclick="setSort('newest')">
+            <span>🆕 Newest first</span>
+          </div>
+          <div class="settings-item" onclick="setSort('oldest')">
+            <span>📅 Oldest first</span>
+          </div>
+          <div class="settings-divider"></div>
+          <div class="settings-item account-item">
+            <div class="account"><span class="account-initial">K</span></div>
+            <span>Kalsoom</span>
+          </div>
+        </div>
+      </div>
+    </div>
+        </div>
+    </header>
+
+    <!--tabs-->
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('photos')">photos</button>
+        <button class="tab" onclick="switchTab('collection')">collection</button>
+    </div>
+
+    <!--photos view-->
+    <div class="view active" id="photos-view">
+        <div class="grid" id="photo-grid"></div>
+    </div>
+
+    <!--collection view-->
+    <div class="view" id="collections-view">
+        <div class="collections-grid" id="collections-grid"></div>
+    </div>
+
+    <!--lightbox-->
+    <div class="lightbox" id="lightbox">
+        <button class="close-btn" onclick="closeLightbox()">×</button>
+        <button class="lightbox-prev" onclick="navigate(-1)">&#10094;</button>
+        <button class="lightbox-next" onclick="navigate(1)">&#10095;</button>
+        <img id="lb-img" src="" alt=""/>
+        <button class="lb-heart" id="lightbox-heart" onclick="toggleFavorite()">❤</button>
+        <button class="lb-delete" id="lightbox-delete" onclick="deletePhoto()">Delete</button>
+    </div>
+
+    <!--uploadbutton-->
+    <label for="upload-input" class="upload-btn">+</label>
+    <input type="file" id="upload-input" accept="image/*" multiple hidden onchange="handleUpload(event)">
+
+    <script src="script.js"></script>
+</body>
+</html>
